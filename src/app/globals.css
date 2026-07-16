@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  color: #1f2937;
+  background: #f9fafb;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.print-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+@media print {
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 297mm; /* A4 height */
+    width: 210mm;  /* A4 width */
+    overflow: hidden;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-container,
+  .print-container * {
+    visibility: visible;
+  }
+
+  .print-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    height: 297mm;
+    padding: 20mm;
+    background: white;
+    box-shadow: none;
+    overflow: hidden; /* stops multi-page overflow */
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
+    page-break-after: avoid;
+  }
+
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
